@@ -1,3 +1,4 @@
+// Aplica las reglas de negocio antes de consultar o guardar.
 package com.joyfe.dealershipapi.service;
 
 import com.joyfe.dealershipapi.dto.DealershipRequest;
@@ -34,17 +35,20 @@ public class DealershipService {
         return mapper.toResponse(requireDealership(id));
     }
 
+    // Comprueba el nombre y pide al repositorio un ID nuevo.
     public DealershipResponse create(DealershipRequest request) {
         checkName(request.name(), null);
         return mapper.toResponse(dealerships.save(mapper.toModel(dealerships.nextId(), request)));
     }
 
+    // Conserva el ID del concesionario que se está editando.
     public DealershipResponse replace(Long id, DealershipRequest request) {
         requireDealership(id);
         checkName(request.name(), id);
         return mapper.toResponse(dealerships.save(mapper.toModel(id, request)));
     }
 
+    // No permite borrar el concesionario si aún tiene coches.
     public void delete(Long id) {
         requireDealership(id);
         if (!cars.findByDealershipId(id).isEmpty()) {

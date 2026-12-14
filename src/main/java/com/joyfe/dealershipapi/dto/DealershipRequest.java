@@ -1,3 +1,4 @@
+// Datos para crear o reemplazar un concesionario.
 package com.joyfe.dealershipapi.dto;
 
 import com.joyfe.dealershipapi.model.DealershipType;

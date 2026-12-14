@@ -1,3 +1,4 @@
+// Recibe las peticiones HTTP y delega en el servicio.
 package com.joyfe.dealershipapi.controller;
 
 import com.joyfe.dealershipapi.dto.CarRequest;
@@ -21,16 +22,19 @@ public class CarController {
         this.carService = carService;
     }
 
+    // Lista coches y permite filtrar por combustible.
     @GetMapping
     public List<CarResponse> findAll(@RequestParam(required = false) FuelType fuelType) {
         return carService.findAll(fuelType);
     }
 
+    // Consulta un coche por su ID.
     @GetMapping("/{id}")
     public CarResponse findById(@PathVariable Long id) {
         return carService.findById(id);
     }
 
+    // Da de alta un coche y devuelve 201 con Location.
     @PostMapping
     public ResponseEntity<CarResponse> create(@RequestBody CarRequest request) {
         CarResponse created = carService.create(request);
@@ -39,6 +43,7 @@ public class CarController {
         return ResponseEntity.created(location).body(created);
     }
 
+    // Pide el borrado y responde sin cuerpo.
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {

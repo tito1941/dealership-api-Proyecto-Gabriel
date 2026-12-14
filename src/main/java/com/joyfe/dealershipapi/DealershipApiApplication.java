@@ -1,3 +1,4 @@
+// Arranca Spring Boot y carga los componentes de la API.
 package com.joyfe.dealershipapi;
 
 import org.springframework.boot.SpringApplication;

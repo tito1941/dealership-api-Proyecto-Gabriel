@@ -1,3 +1,4 @@
+// Define cómo se guardan y recuperan los datos.
 package com.joyfe.dealershipapi.repository;
 
 import java.util.List;

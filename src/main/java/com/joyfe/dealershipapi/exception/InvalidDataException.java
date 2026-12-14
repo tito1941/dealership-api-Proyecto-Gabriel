@@ -1,3 +1,4 @@
+// Asocia un error de la aplicación con su código HTTP.
 package com.joyfe.dealershipapi.exception;
 
 import org.springframework.http.HttpStatus;

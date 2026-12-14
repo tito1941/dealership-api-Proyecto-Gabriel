@@ -1,3 +1,4 @@
+// Datos públicos del concesionario, incluido su ID.
 package com.joyfe.dealershipapi.dto;
 
 import com.joyfe.dealershipapi.model.DealershipType;

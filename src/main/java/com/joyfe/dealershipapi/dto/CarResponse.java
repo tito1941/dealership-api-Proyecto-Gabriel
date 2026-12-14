@@ -1,3 +1,4 @@
+// Datos públicos del coche y el nombre de su concesionario.
 package com.joyfe.dealershipapi.dto;
 
 import com.joyfe.dealershipapi.model.FuelType;

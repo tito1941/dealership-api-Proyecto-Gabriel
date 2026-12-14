@@ -1,3 +1,4 @@
+// Datos de alta de un coche, incluido el ID de su concesionario.
 package com.joyfe.dealershipapi.dto;
 
 import com.joyfe.dealershipapi.model.FuelType;

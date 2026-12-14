@@ -1,3 +1,4 @@
+// Aplica las reglas de negocio antes de consultar o guardar.
 package com.joyfe.dealershipapi.service;
 
 import com.joyfe.dealershipapi.dto.CarRequest;
@@ -36,6 +37,7 @@ public class CarService {
                 .toList();
     }
 
+    // Comprueba el concesionario antes de buscar sus coches.
     public List<CarResponse> findByDealership(Long dealershipId) {
         Dealership dealership = requireDealership(dealershipId);
         return cars.findByDealershipId(dealershipId).stream()
@@ -63,6 +65,7 @@ public class CarService {
         return mapper.toResponse(saved, dealership.name());
     }
 
+    // Comprueba que el coche existe antes de borrarlo.
     public void delete(Long id) {
         requireCar(id);
         cars.deleteById(id);
@@ -76,6 +79,7 @@ public class CarService {
         return dealerships.findById(id).orElseThrow(() -> new DealershipNotFoundException(id));
     }
 
+    // Busca el nombre del concesionario para completar la respuesta.
     private CarResponse toResponse(Car car) {
         return mapper.toResponse(car, requireDealership(car.dealershipId()).name());
     }

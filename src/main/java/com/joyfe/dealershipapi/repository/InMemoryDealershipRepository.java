@@ -1,3 +1,4 @@
+// Guarda los concesionarios en memoria y genera sus identificadores.
 package com.joyfe.dealershipapi.repository;
 
 import com.joyfe.dealershipapi.model.Dealership;

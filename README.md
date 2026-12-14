@@ -42,3 +42,15 @@ En Linux o macOS: `./mvnw spring-boot:run`. La API queda en http://localhost:808
 ## Ampliaciones hechas
 
 Ninguna. La versión cubre los 10 endpoints obligatorios, sin base de datos ni dependencias extra.
+
+## Mapa del proyecto para la defensa
+
+En VS Code, usa **Ctrl+P** y escribe el nombre del archivo. Todos los paquetes Java están bajo `src/main/java/com/joyfe/dealershipapi/`.
+
+- **Arranque y datos iniciales:** `DealershipApiApplication.java` y `DataLoader.java`.
+- **Rutas y respuestas:** `controller/CarController.java` y `controller/DealershipController.java`.
+- **Reglas:** `service/CarService.java` comprueba el precio y el concesionario. `service/DealershipService.java` comprueba el nombre y el borrado.
+- **Datos:** `model/` guarda los modelos, `dto/` define qué entra y sale y `mapper/` convierte entre ambos.
+- **Memoria e IDs:** `repository/`, especialmente `InMemoryCarRepository` e `InMemoryDealershipRepository`.
+- **Errores HTTP:** `exception/` contiene las clases para los errores 400, 404 y 409.
+- **Pruebas:** `bruno/` contiene las 24 peticiones. Para explicar un alta, sigue `CarController.create`, `CarService.create` y después el mapper y el repositorio.

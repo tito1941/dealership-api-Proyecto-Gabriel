@@ -1,3 +1,4 @@
+// Convierte entre el modelo y los DTOs.
 package com.joyfe.dealershipapi.mapper;
 
 import com.joyfe.dealershipapi.dto.DealershipRequest;

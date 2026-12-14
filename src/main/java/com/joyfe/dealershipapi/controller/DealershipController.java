@@ -1,3 +1,4 @@
+// Recibe las peticiones HTTP y delega en el servicio.
 package com.joyfe.dealershipapi.controller;
 
 import com.joyfe.dealershipapi.dto.CarResponse;
@@ -24,6 +25,7 @@ public class DealershipController {
         this.carService = carService;
     }
 
+    // Lista todos los concesionarios.
     @GetMapping
     public List<DealershipResponse> findAll() {
         return dealershipService.findAll();
@@ -43,17 +45,20 @@ public class DealershipController {
         return ResponseEntity.created(location).body(created);
     }
 
+    // Reemplaza los datos sin cambiar el ID.
     @PutMapping("/{id}")
     public DealershipResponse replace(@PathVariable Long id, @RequestBody DealershipRequest request) {
         return dealershipService.replace(id, request);
     }
 
+    // Pide el borrado del concesionario.
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
         dealershipService.delete(id);
     }
 
+    // Lista los coches del concesionario indicado.
     @GetMapping("/{id}/cars")
     public List<CarResponse> findCars(@PathVariable Long id) {
         return carService.findByDealership(id);

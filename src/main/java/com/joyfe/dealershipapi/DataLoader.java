@@ -1,3 +1,4 @@
+// Carga el catálogo de prueba al iniciar la API.
 package com.joyfe.dealershipapi;
 
 import com.joyfe.dealershipapi.dto.CarRequest;
