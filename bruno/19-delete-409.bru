@@ -1,0 +1,17 @@
+meta {
+  name: 19 DELETE 409 - Rechazar borrado de concesionario con coches
+  type: http
+  seq: 19
+}
+
+delete {
+  url: http://localhost:8080/api/v1/dealerships/6
+  body: none
+  auth: none
+}
+
+tests {
+  test("409 Rechazar borrado de concesionario con coches", function () {
+    expect(res.getStatus()).to.equal(409);
+  });
+}

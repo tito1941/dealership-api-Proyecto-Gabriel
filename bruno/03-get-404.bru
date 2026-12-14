@@ -1,0 +1,17 @@
+meta {
+  name: 03 GET 404 - Concesionario inexistente
+  type: http
+  seq: 3
+}
+
+get {
+  url: http://localhost:8080/api/v1/dealerships/999
+  body: none
+  auth: none
+}
+
+tests {
+  test("404 Concesionario inexistente", function () {
+    expect(res.getStatus()).to.equal(404);
+  });
+}

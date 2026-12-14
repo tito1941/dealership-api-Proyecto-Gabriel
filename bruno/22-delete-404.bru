@@ -1,0 +1,17 @@
+meta {
+  name: 22 DELETE 404 - Volver a borrar el coche
+  type: http
+  seq: 22
+}
+
+delete {
+  url: http://localhost:8080/api/v1/cars/9
+  body: none
+  auth: none
+}
+
+tests {
+  test("404 Volver a borrar el coche", function () {
+    expect(res.getStatus()).to.equal(404);
+  });
+}

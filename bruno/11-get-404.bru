@@ -1,0 +1,17 @@
+meta {
+  name: 11 GET 404 - Subrecurso de concesionario inexistente
+  type: http
+  seq: 11
+}
+
+get {
+  url: http://localhost:8080/api/v1/dealerships/999/cars
+  body: none
+  auth: none
+}
+
+tests {
+  test("404 Subrecurso de concesionario inexistente", function () {
+    expect(res.getStatus()).to.equal(404);
+  });
+}

@@ -1,0 +1,27 @@
+meta {
+  name: 07 PUT 409 - Rechazar nombre de otro concesionario
+  type: http
+  seq: 7
+}
+
+put {
+  url: http://localhost:8080/api/v1/dealerships/6
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Motor Velilla",
+    "city": "Madrid",
+    "foundedYear": 2020,
+    "type": "MIXED",
+    "active": true
+  }
+}
+
+tests {
+  test("409 Rechazar nombre de otro concesionario", function () {
+    expect(res.getStatus()).to.equal(409);
+  });
+}

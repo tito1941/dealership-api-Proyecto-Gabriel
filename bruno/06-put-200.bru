@@ -1,0 +1,28 @@
+meta {
+  name: 06 PUT 200 - Reemplazar concesionario
+  type: http
+  seq: 6
+}
+
+put {
+  url: http://localhost:8080/api/v1/dealerships/6
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Motor Demo",
+    "city": "Getafe",
+    "foundedYear": 2020,
+    "type": "NEW",
+    "active": true
+  }
+}
+
+tests {
+  test("200 Reemplazar concesionario", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().city).to.equal("Getafe");
+  });
+}

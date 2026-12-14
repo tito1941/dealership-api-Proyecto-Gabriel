@@ -1,0 +1,17 @@
+meta {
+  name: 02 GET 200 - Consultar concesionario
+  type: http
+  seq: 2
+}
+
+get {
+  url: http://localhost:8080/api/v1/dealerships/1
+  body: none
+  auth: none
+}
+
+tests {
+  test("200 Consultar concesionario", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

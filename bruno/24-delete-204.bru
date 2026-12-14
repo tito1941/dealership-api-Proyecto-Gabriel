@@ -1,0 +1,17 @@
+meta {
+  name: 24 DELETE 204 - Borrar el concesionario vacío de ejemplo
+  type: http
+  seq: 24
+}
+
+delete {
+  url: http://localhost:8080/api/v1/dealerships/5
+  body: none
+  auth: none
+}
+
+tests {
+  test("204 Borrar el concesionario vacío de ejemplo", function () {
+    expect(res.getStatus()).to.equal(204);
+  });
+}

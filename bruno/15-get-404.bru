@@ -1,0 +1,17 @@
+meta {
+  name: 15 GET 404 - Coche inexistente
+  type: http
+  seq: 15
+}
+
+get {
+  url: http://localhost:8080/api/v1/cars/999
+  body: none
+  auth: none
+}
+
+tests {
+  test("404 Coche inexistente", function () {
+    expect(res.getStatus()).to.equal(404);
+  });
+}
