@@ -1,8 +1,0 @@
-server:
-  port: 8080
-
-logging:
-  level:
-    com.joyfe.library: debug
-  file:
-    name: logs/library-api.log
